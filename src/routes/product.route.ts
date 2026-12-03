@@ -47,7 +47,7 @@ const upload = multer({
   },
 });
 
-const ProductSchema = z.object({
+ const ProductSchema= z.object({
   name: z.string().min(3),
   category: z.string().min(1),
   price: z.coerce.number().min(1000),
@@ -105,7 +105,6 @@ productRouter.post(
   }
 );
 
-// ✅ PERBAIKAN MUTLAK: Pindahkan bulk-update-stock KE ATAS /:id
 productRouter.put('/bulk-update-stock', authMiddleware, roleMiddleware('ADMIN'), async (req: AuthRequest, res: Response) => {
   try {
     const { updates } = req.body;
